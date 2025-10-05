@@ -1,0 +1,327 @@
+:root {
+    --tile-size: 100px;
+    --gap-size: 10px;
+    --font-size: 36px;
+    --distance-multiplier: 110px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    background-color: #faf8ef;
+    color: #776e65;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 20px;
+    min-height: 100vh;
+    touch-action: none;
+    user-select: none;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 500px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: clamp(35px, 8vw, 50px);
+    font-weight: bold;
+}
+
+.allScores {
+    display: flex;
+    gap: 10px;
+}
+
+.score {
+    color: white;
+    background-color: #bbada0;
+    min-width: 70px;
+    text-align: center;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: clamp(12px, 3vw, 15px);
+    font-weight: bold;
+}
+
+#s1,
+#s2 {
+    font-size: clamp(16px, 4vw, 20px);
+    margin-top: 5px;
+}
+
+.inf {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 500px;
+    padding: 5px;
+    margin-bottom: 20px;
+    gap: 10px;
+}
+
+.infoGame {
+    font-size: clamp(15px, 4vw, 18px);
+    line-height: 1.5;
+    flex: 1;
+}
+
+.startButt {
+    background-color: #8f7a66;
+    color: white;
+    padding: 10px 20px;
+    font-size: clamp(12px, 3vw, 15px);
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: background-color 0.2s ease-in;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.startButt:hover {
+    background-color: #7c6b5a;
+}
+
+.startButt:active {
+    background-color: #6d5e4f;
+}
+
+.playArea {
+    padding: 10px;
+    background-color: #bbada0;
+    display: grid;
+    grid-template-columns: repeat(4, var(--tile-size));
+    grid-template-rows: repeat(4, var(--tile-size));
+    gap: var(--gap-size);
+    border-radius: 5px;
+    position: relative;
+    margin: 0 auto 20px;
+    touch-action: none;
+}
+
+.gridarea {
+    width: var(--tile-size);
+    height: var(--tile-size);
+    background-color: rgba(238, 228, 218, 0.35);
+    border-radius: 5px;
+}
+
+.cont {
+    position: absolute;
+    padding: 10px;
+    display: grid;
+    grid-template-columns: repeat(4, var(--tile-size));
+    grid-template-rows: repeat(4, var(--tile-size));
+    gap: var(--gap-size);
+    border-radius: 5px;
+}
+
+.emptyarea {
+    width: var(--tile-size);
+    height: var(--tile-size);
+    border-radius: 5px;
+    font-size: var(--font-size);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    will-change: transform, opacity;
+}
+
+.n2 {
+    background-color: #eae1d8;
+    color: #727371;
+}
+
+.n4 {
+    background-color: #ecdfc8;
+    color: #727371;
+}
+
+.n8 {
+    background-color: #f8b47c;
+    color: white;
+}
+
+.n16 {
+    background-color: #f19171;
+    color: white;
+}
+
+.n32 {
+    background-color: #f47a5c;
+    color: white;
+}
+
+.n64 {
+    background-color: #f05a38;
+    color: white;
+}
+
+.n128 {
+    background-color: #e7c96c;
+    color: white;
+}
+
+.n256 {
+    background-color: #edcc63;
+    color: white;
+}
+
+.n512 {
+    background-color: #edc651;
+    color: white;
+}
+
+.n1024 {
+    background-color: #eec744;
+    color: white;
+    font-size: calc(var(--font-size) * 0.8);
+}
+
+.n2048 {
+    background-color: #ecc230;
+    color: white;
+    font-size: calc(var(--font-size) * 0.8);
+}
+
+.history {
+    visibility: hidden;
+    position: fixed;
+    top: 30px;
+    left: 25%;
+    z-index: 100;
+    width: 50%;
+    display: flex;
+    backdrop-filter: blur(100px);
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 15px;
+    border-radius: 10px;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+.history h1 {
+    margin-bottom: 10px;
+}
+
+.history p {
+    font-size: 16px;
+    padding: 0 15px;
+}
+
+.history .score {
+    margin-top: 20px;
+    cursor: pointer;
+    transition: background-color 0.2s ease-in;
+}
+
+.history .score:hover {
+    background-color: #7c6a59;
+}
+
+.howto {
+    display: flex;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.information {
+    text-align: center;
+    font-size: clamp(14px, 3.5vw, 16px);
+    max-width: 400px;
+    padding: 0 10px;
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+    :root {
+        --tile-size: 80px;
+        --gap-size: 8px;
+        --font-size: 30px;
+        --distance-multiplier: 88px;
+    }
+
+    body {
+        padding: 15px;
+    }
+
+    .inf {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .infoGame {
+        text-align: center;
+        margin-bottom: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    :root {
+        --tile-size: 70px;
+        --gap-size: 7px;
+        --font-size: 26px;
+        --distance-multiplier: 77px;
+    }
+
+    body {
+        padding: 15px;
+    }
+
+    header {
+        margin-bottom: 20px;
+    }
+
+    .inf {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+
+    .infoGame {
+        text-align: center;
+    }
+
+    .startButt {
+        padding: 12px 24px;
+        align-self: center;
+    }
+
+    .playArea {
+        margin-bottom: 20px;
+    }
+}
+
+@media (max-width: 360px) {
+    :root {
+        --tile-size: 60px;
+        --gap-size: 6px;
+        --font-size: 22px;
+        --distance-multiplier: 66px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+
+    .score {
+        min-width: 60px;
+        padding: 6px 10px;
+    }
+}
